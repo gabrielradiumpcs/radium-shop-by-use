@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gear | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=r5">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rsu-sale',m[1]);if(localStorage.getItem('rsu-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?v=r5" defer></script>
+<script src="assets/site.js?v=r5" defer></script>
+<style>
+/* gear: category tabs (phone), the rail carries them on desktop */
+.tabs{display:flex;gap:0;margin:14px calc(-1 * var(--gut)) 0;padding:0 var(--gut);border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;height:46px;padding:0 8px;border-bottom:2px solid transparent;margin-bottom:-1px;font:500 16px/1 var(--f);color:var(--ink2)}
+.tabs a:first-child{padding-left:0}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+@media (min-width:1024px){.tabs{display:none}}
+</style>
+</head>
+<body data-nav="gear" data-use="gear" data-seg>
+<div id="hdr"></div>
+<main id="main">
+  <div class="lay">
+    <nav id="rail" data-group="gear"></nav>
+    <div class="wrap">
+      <div class="ctop"><h1 class="h1" id="ttl">Gear</h1><p class="n" id="count" aria-live="polite"></p><label class="sr" for="sortd">Sort</label><select class="sel sortd" id="sortd"></select></div>
+      <nav class="tabs" id="tabs" aria-label="Gear categories"></nav>
+      <p class="qline" id="qline" hidden></p>
+      <div class="cgrid" id="res"></div>
+    </div>
+  </div>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var D = RD.D, G = RD.gear;
+  var PRICE = [['lt150', 'Under $150'], ['150to300', '$150 to $300'], ['gt300', '$300+']], CONN = [['wl', 'Wireless'], ['wd', 'Wired']], RES = [['1080', '1080p'], ['1440', '1440p']];
+  var SORT = [['feat', 'Featured'], ['low', 'Lowest price'], ['high', 'Highest price']];
+  var st = { cat: RD.param('cat') || '', price: RD.param('price') || '', brand: RD.param('brand') || '', conn: RD.param('conn') || '', res: RD.param('res') || '', sort: RD.param('sort') || 'feat', q: (RD.param('q') || '').trim() };
+  if (!RD.cat(st.cat)) st.cat = '';
+  function inCat() { return G.filter(function (g) { return !st.cat || g.cat === st.cat; }); }
+  function brands() { var b = []; inCat().forEach(function (g) { if (b.indexOf(g.brand) < 0) b.push(g.brand); }); return b.sort().map(function (x) { return [x, x]; }); }
+  function valid() {
+    var ok = function (l, v) { return l.some(function (x) { return x[0] === v; }); };
+    if (!ok(PRICE, st.price)) st.price = '';
+    if (!ok(brands(), st.brand)) st.brand = '';
+    if (st.cat === 'monitors' || st.cat === 'mousepads' || !st.cat || !ok(CONN, st.conn)) st.conn = '';
+    if (st.cat !== 'monitors' || !ok(RES, st.res)) st.res = '';
+    if (!ok(SORT, st.sort)) st.sort = 'feat';
+  }
+  valid();
+  function priceOk(g) { return st.price === 'lt150' ? g.price < 150 : st.price === '150to300' ? g.price >= 150 && g.price <= 300 : st.price === 'gt300' ? g.price > 300 : true; }
+  function list() {
+    var l = st.q ? RD.search(st.q).gear : G.slice();
+    l = l.filter(function (g) {
+      return (!st.cat || g.cat === st.cat) && priceOk(g) && (!st.brand || g.brand === st.brand) &&
+        (!st.conn || (st.conn === 'wl') === !!g.wl) && (!st.res || String(g.res) === st.res);
+    });
+    if (st.sort === 'low') l.sort(function (a, b) { return a.price - b.price; });
+    if (st.sort === 'high') l.sort(function (a, b) { return b.price - a.price; });
+    return l;
+  }
+  var kit = RD.filters({
+    groups: function () {
+      var gs = [{ k: 'price', label: 'Price', opts: PRICE }];
+      if (st.cat === 'monitors') gs.push({ k: 'res', label: 'Resolution', opts: RES });
+      else if (st.cat && st.cat !== 'mousepads') gs.push({ k: 'conn', label: 'Connection', opts: CONN });
+      gs.push({ k: 'brand', label: 'Brand', opts: brands() });
+      return gs;
+    },
+    val: function (k) { return st[k]; },
+    toggle: function (k, v) { st[k] = st[k] === v ? '' : v; },
+    active: function () { return ['price', 'brand', 'conn', 'res'].filter(function (k) { return st[k]; }).length; },
+    clear: function () { st.price = ''; st.brand = ''; st.conn = ''; st.res = ''; st.q = ''; },
+    noun: function (n) { return n + (n === 1 ? ' item' : ' items'); },
+    sorts: SORT, sort: function () { return st.sort; }, setSort: function (v) { st.sort = v; },
+    onChange: function () { render(); }
+  });
+  function render() {
+    var c = RD.cat(st.cat), l = list();
+    RD.$('#ttl').textContent = c ? c.name : 'Gear';
+    document.title = (c ? c.name : 'Gear') + ' | Radium concept demo';
+    RD.$('#count').textContent = l.length + (l.length === 1 ? ' item' : ' items');
+    RD.$('#tabs').innerHTML = [['', 'All']].concat(D.cats.map(function (x) { return [x.k, x.name]; })).map(function (t) {
+      return '<a href="gear.html' + (t[0] ? '?cat=' + t[0] : '') + '" data-cat="' + t[0] + '"' + (t[0] === st.cat ? ' aria-current="page"' : '') + '>' + t[1] + '</a>';
+    }).join('');
+    var ql = RD.$('#qline');
+    ql.hidden = !st.q;
+    ql.innerHTML = st.q ? '<span>Results for “' + RD.esc(st.q) + '”</span><button class="tlink" type="button" id="qclr">Clear search</button>' : '';
+    RD.$('#res').innerHTML = l.length ? '<div class="grid four-x">' + l.map(function (g, i) { return RD.tile(g, { eager: i < 4 }); }).join('') + '</div>'
+      : '<div class="nores"><p class="h3">Nothing matches</p><button class="btn ghost inline" type="button" data-fclear>Clear filters</button></div>';
+    kit.render(l.length);
+    RD.markRail(st.cat ? 'gear-' + st.cat : 'gear');
+    RD.markNav(st.cat);
+    var u = new URLSearchParams();
+    ['cat', 'price', 'brand', 'conn', 'res', 'q'].forEach(function (k) { if (st[k]) u.set(k, st[k]); });
+    if (st.sort !== 'feat') u.set('sort', st.sort);
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+  }
+  function setCat(k) { st.cat = k; st.brand = ''; st.conn = ''; st.res = ''; valid(); render(); }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#qclr')) { st.q = ''; render(); return; }
+    var t = e.target.closest('#tabs [data-cat]');
+    if (t) { e.preventDefault(); setCat(t.getAttribute('data-cat')); t = RD.$('#tabs [data-cat="' + st.cat + '"]'); if (t) t.focus(); return; }
+    var r = e.target.closest('[data-rk^="gear"], .cn [data-k]');
+    if (r) {
+      var k = r.hasAttribute('data-rk') ? r.getAttribute('data-rk').replace(/^gear-?/, '') : r.getAttribute('data-k');
+      if (k === '' || RD.cat(k)) { e.preventDefault(); setCat(k); window.scrollTo(0, 0); }
+    }
+  });
+  render();
+});
+</script>
+</body>
+</html>

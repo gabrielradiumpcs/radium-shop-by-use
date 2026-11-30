@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Custom build | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=r5">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rsu-sale',m[1]);if(localStorage.getItem('rsu-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?v=r5" defer></script>
+<script src="assets/site.js?v=r5" defer></script>
+<script src="assets/bdata.js?v=r5" defer></script>
+<script src="assets/builder.js?v=r5" defer></script>
+<style>
+/* builder: use and screen first, one step open at a time, live total in the bar */
+body{padding-bottom:96px}
+#bld{padding:0 var(--gut)}
+.bhead{display:flex;align-items:center;gap:14px;padding-top:16px}
+.bhead .still{width:84px;height:84px;flex:none}
+.bhead .h1{font-size:24px}
+.bhead .link{font-size:15px;font-weight:400;min-height:36px}
+.goal{display:grid;gap:8px;margin-top:16px}
+.goal .seg{height:52px}
+.fpp{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--panel)}
+.fh{font-size:15px;color:var(--ink2)}
+.fg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.fg4 b{display:block;font:600 22px/1.1 var(--f);letter-spacing:-.01em}
+.fg4 span{display:block;font-size:14px;line-height:1.3;color:var(--ink2);margin-top:2px}
+.fn0{margin-top:4px;font-size:15px}
+.sg{font:500 15px/1.3 var(--f);color:var(--ink2);margin:24px 0 6px}
+.st{border-bottom:1px solid var(--rule)}
+.sg+.st{border-top:1px solid var(--rule)}
+.sh{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) 20px;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.sh .sl{font:500 17px/1.3 var(--f)}
+.sh .sv{font-size:15px;line-height:1.35;color:var(--ink2);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh .ic{width:18px;height:18px;color:var(--ink2);transition:transform .2s}
+.sh[aria-expanded="true"] .ic{transform:rotate(90deg)}
+.need{color:var(--ink);font-weight:500}
+.need::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:7px;vertical-align:1px}
+.sb{padding:2px 0 18px}
+.sb .gt{margin-bottom:10px}
+.ol{display:grid;gap:8px}
+.ol+.ol{margin-top:14px}
+.op{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;min-height:56px;padding:10px 14px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule2);text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.op:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.op[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.op .on{font:500 16px/1.3 var(--f)}
+.op .os{grid-column:1;font-size:14px;line-height:1.35;color:var(--ink2);margin-top:2px}
+.op .od{grid-column:2;grid-row:1/span 2;font:500 15px/1.2 var(--f);white-space:nowrap;text-align:right}
+.op[aria-pressed="true"] .od{color:var(--ink2)}
+.more{margin-top:6px;margin-left:-6px}
+.bside{display:none}
+.bsum{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 14px;font-size:15px;line-height:1.4}
+.bsum dt{color:var(--ink2)}
+.stot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.stot span{font:500 17px/1 var(--f)}
+.stot b{font:600 26px/1 var(--f);letter-spacing:-.02em}
+.fbody .tlink{margin:12px 0 0 -6px}
+.bbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--page);border-top:1px solid var(--rule)}
+.bbar .tt{display:flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);font:600 22px/1 var(--f);letter-spacing:-.02em}
+.bbar .tt .ic{width:18px;height:18px;transform:rotate(-90deg);color:var(--ink2)}
+.bbar .btn{grid-row:1/span 2;grid-column:2;height:52px;padding:0 20px}
+.bbar #bline{font-size:14px;line-height:1.35;color:var(--ink2)}
+.bbar #bline.need{color:var(--ink)}
+.btn[aria-disabled="true"]{opacity:.5}
+.miss{padding:56px 0;display:grid;gap:20px;justify-items:start}
+@media (min-width:1024px){
+  body{padding-bottom:0}
+  .bbar{display:none}
+  #bld{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:start;max-width:calc(var(--max) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+  .bhead{padding-top:28px}
+  .bhead .still{width:96px;height:96px}
+  .bhead .h1{font-size:34px}
+  .goal{grid-template-columns:240px 1fr;gap:12px}
+  .fpm{display:none}
+  .op{min-height:60px}
+  .bside{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:sticky;top:96px;max-height:calc(100vh - 112px);overflow-y:auto;margin-top:28px;padding:20px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+  .bside>*{flex-shrink:0}
+  .bside .fpp{margin:0}
+  .bside .h3{margin-top:14px;padding-top:16px;border-top:1px solid var(--rule)}
+  .bside .stot{margin-top:4px;padding-top:0;border-top:0}
+  .bside .bsum{font-size:14px;gap:6px 12px}
+  .bside .muted{font-size:15px}
+  .bside .btn{margin-top:6px}
+  .bside .why{font-size:15px;font-weight:500}
+  .bside .why:empty{display:none}
+  .bside .tlink{align-self:flex-start;margin-left:-6px}
+  .bside .link{font-size:15px;align-self:flex-start}
+}
+</style>
+</head>
+<body data-nav="build">
+<div id="hdr"></div>
+<main id="main"><div id="bld"></div></main>
+<div class="bbar" id="bbar"><button class="tt" type="button" data-open="bsheet" aria-label="Your build: show every part"><span data-total></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+  <p id="bline" aria-live="polite"></p><button class="btn" type="button" id="badd" data-add>Add to cart</button></div>
+<div id="ftr"></div>
+</body>
+</html>

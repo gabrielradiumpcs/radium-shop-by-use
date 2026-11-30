@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gaming PCs | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=r5">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rsu-sale',m[1]);if(localStorage.getItem('rsu-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js?v=r5" defer></script>
+<script src="assets/site.js?v=r5" defer></script>
+</head>
+<body data-nav="gaming" data-use="gaming" data-seg>
+<div id="hdr"></div>
+<main id="main">
+  <div class="lay">
+    <nav id="rail" data-group="gaming"></nav>
+    <div class="wrap">
+      <div class="ctop"><h1 class="h1" id="ttl">Gaming PCs</h1><p class="n" id="count" aria-live="polite"></p><label class="sr" for="sortd">Sort</label><select class="sel sortd" id="sortd"></select></div>
+      <p class="qline" id="qline" hidden></p>
+      <div class="cgrid" id="res"></div>
+    </div>
+  </div>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var SCR = [[1080, '1080p'], [1440, '1440p'], [2160, '4K']], BUD = [['lt2', 'Under $2,000'], ['2to3', '$2,000 to $3,000'], ['gt3', '$3,000+']],
+      GPU = [['nv', 'NVIDIA'], ['amd', 'AMD Radeon']], SORT = [['low', 'Lowest price'], ['high', 'Highest price'], ['fps', 'Most fps']];
+  function ok(list, v) { return list.some(function (x) { return String(x[0]) === String(v); }); }
+  var st = { screen: +RD.param('screen') || 0, budget: RD.param('budget') || '', gpu: RD.param('gpu') || '', ship: RD.param('ship') === 'rts' ? 'rts' : '', sort: RD.param('sort') || 'low', q: (RD.param('q') || '').trim() };
+  if (!ok(SCR, st.screen)) st.screen = 0;
+  if (!ok(BUD, st.budget)) st.budget = '';
+  if (!ok(GPU, st.gpu)) st.gpu = '';
+  if (!ok(SORT, st.sort)) st.sort = 'low';
+  function bud(p) { return st.budget === 'lt2' ? p.price < 2000 : st.budget === '2to3' ? p.price >= 2000 && p.price <= 3000 : st.budget === 'gt3' ? p.price > 3000 : true; }
+  function gpuOk(p) { return !st.gpu || (st.gpu === 'nv' ? /^RTX/.test(p.gpu) : /^RX/.test(p.gpu)); }
+  function fpsOf(p) { return p.fps.fn[RD.resIdx[st.screen || 1080]]; }
+  function list() {
+    var l = st.q ? RD.search(st.q).products.filter(function (p) { return p.type !== 'w'; }) : RD.gaming.slice();
+    l = l.filter(function (p) { return (!st.screen || p.tier === st.screen) && bud(p) && gpuOk(p) && (!st.ship || p.ship === 'rts'); });
+    l.sort(function (a, b) {
+      if (st.sort === 'high') return b.price - a.price;
+      if (st.sort === 'fps') return (fpsOf(b) - fpsOf(a)) || (a.price - b.price);
+      return a.price - b.price;
+    });
+    return l;
+  }
+  var kit = RD.filters({
+    groups: function () {
+      return [
+        { k: 'screen', label: 'Screen', opts: SCR, rail: false },
+        { k: 'budget', label: 'Budget', opts: BUD },
+        { k: 'gpu', label: 'Graphics', opts: GPU },
+        { k: 'ship', label: 'Availability', opts: [['rts', 'Ready to ship']] }
+      ];
+    },
+    val: function (k) { return st[k] || ''; },
+    toggle: function (k, v) { if (k === 'screen') v = +v; st[k] = String(st[k]) === String(v) ? (k === 'screen' ? 0 : '') : v; },
+    active: function () { return ['screen', 'budget', 'gpu', 'ship'].filter(function (k) { return st[k]; }).length; },
+    clear: function () { st.screen = 0; st.budget = ''; st.gpu = ''; st.ship = ''; st.q = ''; },
+    noun: function (n) { return n + (n === 1 ? ' PC' : ' PCs'); },
+    sorts: SORT, sort: function () { return st.sort; }, setSort: function (v) { st.sort = v; },
+    onChange: function () { render(); }
+  });
+  function render() {
+    var l = list();
+    RD.$('#ttl').textContent = st.screen ? 'Gaming PCs for ' + RD.resName[st.screen] : 'Gaming PCs';
+    RD.$('#count').textContent = l.length + (l.length === 1 ? ' PC' : ' PCs');
+    var ql = RD.$('#qline');
+    ql.hidden = !st.q;
+    ql.innerHTML = st.q ? '<span>Results for “' + RD.esc(st.q) + '”</span><button class="tlink" type="button" id="qclr">Clear search</button>' : '';
+    RD.$('#res').innerHTML = l.length ? '<div class="grid four-x">' + l.map(function (p, i) { return RD.tile(p, { fps: !!st.screen, res: st.screen, eager: i < 4 }); }).join('') + '</div>'
+      : '<div class="nores"><p class="h3">No PCs match</p><button class="btn ghost inline" type="button" data-fclear>Clear filters</button></div>';
+    kit.render(l.length);
+    RD.markRail('g' + (st.screen || 0));
+    var u = new URLSearchParams();
+    if (st.screen) u.set('screen', st.screen);
+    if (st.budget) u.set('budget', st.budget);
+    if (st.gpu) u.set('gpu', st.gpu);
+    if (st.ship) u.set('ship', 'rts');
+    if (st.sort !== 'low') u.set('sort', st.sort);
+    if (st.q) u.set('q', st.q);
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#qclr')) { st.q = ''; render(); return; }
+    var r = e.target.closest('[data-rk^="g"]');
+    if (r && r.getAttribute('data-rk') !== 'gaming' && r.getAttribute('data-rk').indexOf('gear') !== 0) { e.preventDefault(); st.screen = +r.getAttribute('data-rk').slice(1) || 0; render(); }
+  });
+  render();
+});
+</script>
+</body>
+</html>
