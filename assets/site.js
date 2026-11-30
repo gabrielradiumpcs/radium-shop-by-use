@@ -107,7 +107,9 @@
   };
 
   /* ---------- cart ---------- */
-  var cart = RD.store.get('rsu-cart', []);
+  /* Drop cart lines whose product no longer exists, so a stale line can't break the cart. */
+  function okLines(a) { return (Array.isArray(a) ? a : []).filter(function (l) { return l && (l.build || RD.find(l.pid)); }); }
+  var cart = okLines(RD.store.get('rsu-cart', []));
   if (!Array.isArray(cart)) cart = [];
   cart = cart.filter(function (l) { return l && l.sel && (l.build ? l.build.parts : RD.find(l.pid)); });
   function lineTotal(l) { return l.build ? l.build.total : RD.price(RD.find(l.pid), l.sel).total; }
@@ -397,8 +399,9 @@
     var dc = e.target.closest('[data-dch]');
     if (dc) { RD.store.set('rsu-pick', +dc.getAttribute('data-dch')); RD.renderCart(); var b = RD.$('#cart [data-dch="' + dc.getAttribute('data-dch') + '"]'); if (b) b.focus(); }
   });
-  RD.renderCart();
-  window.addEventListener('storage', function (e) { if (e.key === 'rsu-cart') { cart = RD.store.get('rsu-cart', []); RD.renderCart(); } });
+  /* Draw the cart once the whole script has run, so every helper it calls exists. */
+  Promise.resolve().then(function () { RD.renderCart(); });
+  window.addEventListener('storage', function (e) { if (e.key === 'rsu-cart') { cart = okLines(RD.store.get('rsu-cart', [])); RD.renderCart(); } });
 
   /* ---------- filters: one Filter button (bottom sheet) on phones, a compact group in the rail on desktop ---------- */
   RD.filters = function (cfg) {
