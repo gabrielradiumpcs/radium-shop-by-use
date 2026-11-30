@@ -15,13 +15,23 @@
 <script src="assets/site.js?v=r5" defer></script>
 <style>
 .wh{padding-top:20px;max-width:720px}
-.wsec{padding:22px 0;border-bottom:1px solid var(--rule);max-width:720px}
-.wsec:first-of-type{margin-top:16px;border-top:1px solid var(--rule)}
-.wsec h2{font:600 19px/1.3 var(--f)}
-.wsec p{margin-top:6px;font-size:16px;line-height:1.55;color:var(--ink2)}
-.wsec p b{color:var(--ink);font-weight:500}
-.opts3{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.opts3 span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--panel);font-size:15px}
+
+.fx{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:4px}
+.fx li{display:flex;align-items:center;gap:14px;min-height:56px;font-size:19px;line-height:1.3;border-top:1px solid var(--rule)}
+.fx li:last-child{border-bottom:1px solid var(--rule)}
+.fx .ic{flex:none;width:26px;height:26px}
+.wq{margin-top:32px;max-width:720px}
+.wq details{border-bottom:1px solid var(--rule)}
+.wq details:first-child{border-top:1px solid var(--rule)}
+.wq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 0;font-size:18px;line-height:1.35;font-weight:500;cursor:pointer;list-style:none}
+.wq summary::-webkit-details-marker{display:none}
+.wq summary::after{content:"+";font-size:26px;line-height:1;flex:none;width:44px;text-align:center}
+.wq details[open] summary::after{content:"2"}
+.wq .a{padding:0 0 18px;font-size:16px;line-height:1.55}
+.wq .a p+p{margin-top:8px}
+.wq .pr{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:6px;font-size:17px}
+.wq .pr b{font-weight:600}
+.acl{margin-top:20px;font-size:16px;line-height:1.55;max-width:720px}
 .wtalk{margin-top:28px}
 #returns{scroll-margin-top:80px}
 @media (min-width:1024px){.wh{padding-top:36px}}
@@ -31,10 +41,12 @@
 <div id="hdr"></div>
 <main id="main" class="wrap">
   <div class="wh"><h1 class="h1">Warranty and returns</h1></div>
-  <section class="wsec"><h2>3-year warranty</h2><p>Every PC: <b>3 years, parts and labour</b>, return-to-base. We pay shipping both ways on warranty repairs.</p></section>
-  <section class="wsec"><h2>Longer cover</h2><p>Choose it on the PC page.</p><div class="opts3"><span>3 years, included</span><span>4 years, +$149</span><span>5 years, +$249</span></div></section>
-  <section class="wsec"><h2>Lifetime tech support</h2><p>Call 1300 935 884 or email sales@radiumpcs.com.au, for as long as you own the PC.</p></section>
-  <section class="wsec" id="returns"><h2>Returns and faults</h2><p>Something wrong, or did it arrive damaged? Contact us and we’ll sort it.</p><p>Your rights under the Australian Consumer Law aren’t affected.</p></section>
+  <ul class="fx"><li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>3 years, parts and labour</li><li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>We pay shipping both ways</li><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Lifetime tech support</li></ul>
+  <div class="wq">
+    <details><summary>Extend cover</summary><div class="a"><div class="pr"><span>4 years <b>+$149</b></span><span>5 years <b>+$249</b></span></div><p>Add it under Upgrades on any PC.</p></div></details>
+    <details><summary>Contact support</summary><div class="a"><p>Call 1300 935 884 or email sales@radiumpcs.com.au, for as long as you own the PC.</p></div></details>
+    <details id="returns"><summary>Damaged or faulty?</summary><div class="a"><p>Contact us and we’ll sort it.</p><p>Your rights under the Australian Consumer Law aren’t affected.</p></div></details>
+  </div>
   <div class="wtalk" id="talk"></div>
 </main>
 <div id="ftr"></div>
