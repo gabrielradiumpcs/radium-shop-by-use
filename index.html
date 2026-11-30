@@ -61,7 +61,9 @@
 .ws .list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-size:17px}
 .ws .list a span{color:var(--ink2);font-size:15px;white-space:nowrap}
 .visit p{margin-top:8px;color:var(--ink2);font-size:16px;line-height:1.5}
-.visit .trust{margin-top:20px;display:grid;gap:12px}
+.visit .tstrip{margin-top:20px}
+#revs{padding-top:12px}
+#revs .revs{padding-top:32px}
 .two{display:grid;gap:44px}
 .reads{display:grid;gap:20px}
 .reads a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center}
@@ -127,10 +129,6 @@
 
       <a class="byo m" href="builder.html"><img src="img/gpu-hands.webp" alt="A Radium builder's hands fitting a white graphics card on the bench" loading="lazy"><span class="cap"><span><b>Build your own</b><span>Built and tested in Yarraville</span></span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></span></a>
 
-      <ul class="trust home" aria-label="Why Radium">
-        <li><svg aria-hidden="true"><use href="#i-shield"/></svg>3-year warranty</li>
-        <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Built in Yarraville</li>
-      </ul>
 
       <section class="sec" aria-labelledby="gh">
         <div class="sec-h"><h2 class="h2" id="gh">Gear</h2><a class="link" href="gear.html">View all</a></div>
@@ -153,16 +151,14 @@
         <ul class="list" id="uses"></ul>
       </section>
 
+      <div class="sec" id="revs"></div>
+
       <div class="sec two">
         <section class="visit" aria-labelledby="vh">
           <h2 class="h2" id="vh">Visit the workshop</h2>
           <p>207 Hyde St, Yarraville. Mon to Fri, 9:30 am to 5:30 pm.</p>
-          <ul class="trust">
-            <li><svg aria-hidden="true"><use href="#i-shield"/></svg>3-year warranty, parts and labour</li>
-            <li><svg aria-hidden="true"><use href="#i-chat"/></svg>Lifetime tech support</li>
-            <li><svg aria-hidden="true"><use href="#i-truck"/></svg>Free shipping on PCs over $1,000</li>
-          </ul>
-          <a class="link" href="contact.html" style="margin-top:8px">Contact</a>
+          <div id="trust"></div>
+          <a class="link" href="about.html" style="margin-top:8px">About the workshop</a>
         </section>
         <section aria-labelledby="rd">
           <h2 class="h2" id="rd" style="margin-bottom:16px">Before you buy</h2>
@@ -218,6 +214,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var pick = { monitors: 'msi-mag-275qf-e20', keyboards: 'keychron-k10-ultra', mice: 'mchose-l7-ultra', headsets: 'mchose-v9-turbo' }[c.k];
     return '<a href="gear.html?cat=' + c.k + '"><span class="still' + RD.box(F(pick)) + '">' + RD.pic(F(pick), { w: 400, alt: '' }) + '</span><b>' + c.name + '</b><span>' + g.length + '</span></a>';
   }).join('');
+  RD.$('#revs').innerHTML = RD.reviewsHTML();
+  RD.$('#trust').innerHTML = RD.trustHTML();
   RD.$('#rts').innerHTML = RD.gaming.filter(function (p) { return p.ship === 'rts'; }).map(function (p) { return RD.tile(p); }).join('');
   RD.$('#packs').innerHTML = D.themes.map(function (t) {
     return '<a href="pc.html?id=talos-prime#addons"><span class="still"><img src="' + D.cdn + t.img + '?width=400" alt="' + esc(t.alt) + '" loading="lazy"></span><b>' + t.name + '</b><span>+' + RD.fmt(t.price) + '</span></a>';

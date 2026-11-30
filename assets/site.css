@@ -269,8 +269,52 @@ html.sale [data-nosale]{display:none!important}
 .toast.top{bottom:auto;top:76px}
 .toast .undo{background:none;border:0;color:#fff;font:500 16px/1 var(--f);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px;cursor:pointer}
 
+
+/* reviews: Google only, real quotes */
+.stars{position:relative;display:inline-block;width:90px;height:16px;flex:none;vertical-align:-2px}
+.stars>span{position:absolute;left:0;top:0;height:16px;display:flex;overflow:hidden;white-space:nowrap}
+.stars .s0{color:var(--rule2)}
+.stars .s1{color:var(--ink)}
+.stars svg{width:16px;height:16px;flex:none;margin-right:2px;fill:currentColor;stroke:none}
+.rate{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-height:44px;font-size:15px;line-height:1.35;color:var(--ink)}
+.rate b{font-weight:600}
+.rate:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule2)}
+.revs{padding-top:44px}
+.rv-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 16px;margin-bottom:6px}
+.rv-note{font-size:15px;color:var(--ink2);margin-bottom:10px}
+.rv-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--gut));padding:4px var(--gut) 10px;scrollbar-width:none}
+.rv-list::-webkit-scrollbar{display:none}
+.rv{flex:0 0 84%;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:10px;background:var(--panel)}
+.rv blockquote{margin:0;font-size:16px;line-height:1.5}
+.rv-by{margin-top:auto;display:flex;flex-wrap:wrap;gap:2px 8px;font-size:15px}
+.rv-by span{color:var(--ink2)}
+.revs>.link{margin-top:4px}
+/* trust strip and talk to a builder */
+.tstrip{display:grid;gap:12px;font-size:15px;line-height:1.4}
+.tstrip li{display:flex;align-items:flex-start;gap:10px}
+.tstrip .ic{width:20px;height:20px;color:var(--ink2);margin-top:1px}
+.tsub{display:block;font-size:14px;color:var(--ink2)}
+.talk{display:grid;gap:8px}
+.talk .tk{font:600 16px/1.3 var(--f)}
+.tka{display:flex;flex-wrap:wrap;gap:8px}
+.tka a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule2);border-radius:22px;background:#fff;font:500 15px/1 var(--f);color:var(--ink)}
+.tka a:hover{border-color:var(--ink)}
+.tka .ic{width:18px;height:18px}
+.cextra{display:grid;gap:12px;padding:16px 0 22px}
+.dch{height:52px;margin-top:14px}
+.dch button{font-size:15px}
+/* footer extras */
+.nl{margin-top:18px;max-width:420px}
+.nl label{font-size:15px}
+.nlr{display:flex;gap:8px;margin-top:8px}
+.nlr .inp{height:48px;flex:1;min-width:0}
+.nlr .btn{height:48px;padding:0 18px;font-size:16px;flex:none}
+.nl .err,.nlok{margin-top:8px;font-size:15px}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pay li{display:inline-flex;align-items:center;height:32px;padding:0 10px;border:1px solid var(--rule2);border-radius:6px;background:#fff;font:500 14px/1 var(--f)}
 @media (min-width:700px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tstrip.cols{grid-template-columns:1fr 1fr;column-gap:24px}
   .gt .tsp{display:block}
 }
 @media (min-width:1024px){
@@ -343,6 +387,9 @@ html.sale [data-nosale]{display:none!important}
   .ftr nav{flex-direction:column}
   .ftr nav a{min-height:36px}
   .toast{bottom:40px}
+  .rv-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin:0;padding:4px 0 10px}
+  .rv{flex:none}
+  .tstrip.cols{grid-template-columns:repeat(3,minmax(0,1fr))}
   .dock{height:80px}
   .dock .btn{width:200px}
 }

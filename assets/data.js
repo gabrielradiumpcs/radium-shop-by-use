@@ -155,7 +155,22 @@ window.RD_DATA = (function () {
     cool: [{ v: 'stock', label: 'Included cooler', add: 0 }, { v: 'air', label: 'Radium Air', add: 40 }, { v: 'liquid', label: 'Radium Liquid 240', add: 60 }],
     sto: [{ v: 1, label: '1 TB', add: 0 }, { v: 2, label: '2 TB', add: 200 }, { v: 4, label: '4 TB', add: 600 }],
     win: [{ v: 'none', label: 'Not included', add: 0 }, { v: 'home', label: 'Windows 11 Home', add: 179 }, { v: 'pro', label: 'Windows 11 Pro', add: 249 }],
-    war: [{ v: 3, label: '3 years', add: 0 }, { v: 4, label: '4 years', add: 149 }, { v: 5, label: '5 years', add: 249 }]
+    war: [{ v: 3, label: '3 years', add: 0 }, { v: 4, label: '4 years', add: 149 }, { v: 5, label: '5 years', add: 249 }],
+    // second drive: the live builder's prices for a Lexar NQ780 (30 Nov 2026), rounded
+    sto2: [{ v: 0, label: 'None', add: 0 }, { v: 1, label: '1 TB', add: 238 }, { v: 2, label: '2 TB', add: 527 }]
+  };
+
+  // Google reviews (Business Profile), read 30 Nov 2026 from research/look-r5-reviews.json. Only these four are quotable; never pad.
+  // Excerpts keep the reviewer's words; … marks a cut.
+  var reviews = {
+    rating: 4.6, count: 441, read: 'Nov 2026',
+    url: 'https://www.google.com/maps/place/Radium+PCs/@-37.818716,144.8966197,17z/data=!4m8!3m7!1s0x6ad6679690d33de3:0x90d2e34e6b9064b7!8m2!3d-37.818716!4d144.8966197!9m1!1b1!16s%2Fg%2F11qwyyqnnv',
+    list: [
+      { name: 'Matt D.', stars: 5, month: 'Oct 2026', text: 'Received my custom Prism (white) build yesterday and am ecstatic with it! It only took two weeks to arrive from ordering… Radium\u2019s online PC builder tool is really easy to use.' },
+      { name: 'Ashlock S.', stars: 4, month: 'Nov 2026', text: 'I got a custom built Omen about a week ago and so far I am absolutely blown away by the value and performance of it. The process to buy the PC itself was easy and straightforward.' },
+      { name: 'Andy L.', stars: 5, month: 'Jul 2026', text: 'Runs perfectly. Silent as possible… The build quality is fantastic as well. Quality inside and out. The cable management is something to behold.' },
+      { name: 'Sharpy', stars: 5, month: 'Sep 2026', text: 'First PC from Radium. Could highly recommend them to anyone… Took a little while to build but I customised a few parts. It was definitely worth the wait.' }
+    ]
   };
   function memOpts(p) {
     if (p.ram >= 32) return [{ v: 32, label: '32 GB', add: 0 }, { v: 64, label: '64 GB', add: 390 }];
@@ -200,5 +215,5 @@ window.RD_DATA = (function () {
     link: 'deals.html'
   };
 
-  return { stills: S, products: P, gear: G, cats: cats, cdn2: 'https://cdn.shopify.com/s/files/1/0549/6638/6775/files/', games: games, uses: uses, up: up, memOpts: memOpts, themes: themes, grills: grills, grillImg: grillImg, cdn: CDN, campaign: campaign };
+  return { reviews: reviews, stills: S, products: P, gear: G, cats: cats, cdn2: 'https://cdn.shopify.com/s/files/1/0549/6638/6775/files/', games: games, uses: uses, up: up, memOpts: memOpts, themes: themes, grills: grills, grillImg: grillImg, cdn: CDN, campaign: campaign };
 })();

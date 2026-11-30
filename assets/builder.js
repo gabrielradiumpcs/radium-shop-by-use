@@ -177,16 +177,16 @@ document.addEventListener('DOMContentLoaded', function () {
     '<div class="bmain">' +
       '<div class="bhead"><span class="still"><img src="' + esc(base.img) + '" alt="' + esc(base.name) + ' case" fetchpriority="high"></span>' +
       '<div><h1 class="h1">' + esc(base.name) + '</h1><a class="link" href="builder.html">Change starting build</a></div></div>' +
-      goal + '<div class="fpm" data-fps></div><div class="steps" id="steps"></div>' +
+      goal + '<div class="fpm" data-fps></div><div class="steps" id="steps"></div><div class="bfoot">' + RD.talkHTML() + '</div>' +
     '</div>' +
     '<aside class="bside" aria-label="Your build"><div data-fps></div>' +
       '<p class="stot"><span>Total</span><b data-total></b></p><p class="muted" data-ship></p><p class="muted">3-year warranty, parts and labour</p>' +
-      '<p class="muted" data-pay></p><button class="btn" type="button" data-add></button><p class="why" data-why></p>' +
+      '<p class="muted" data-pay></p><button class="btn" type="button" data-add></button><p class="why" data-why></p>' + RD.ratingLine() +
       '<h2 class="h3">Your build</h2><div data-sum></div>' +
-      '<button class="tlink" type="button" data-share>Save and share this build</button><a class="link" href="quiz.html">Help me choose</a></aside>';
+      '<button class="tlink" type="button" data-share>Save and share this build</button><a class="link" href="quiz.html">Help me choose</a>' + RD.talkHTML() + '</aside>';
   document.body.insertAdjacentHTML('beforeend', '<div class="sheet fsheet" id="bsheet" role="dialog" aria-modal="true" aria-label="Your build"><div class="sheet-h"><h2>Your build</h2>' +
     '<button class="ib" type="button" data-close aria-label="Close">' + RD.icon('close') + '</button></div><div class="fbody"><div data-sum></div>' +
-    '<p class="stot"><span>Total</span><b data-total></b></p><button class="tlink" type="button" data-share>Save and share this build</button></div></div>');
+    '<p class="stot"><span>Total</span><b data-total></b></p>' + RD.ratingLine() + '<button class="tlink" type="button" data-share>Save and share this build</button></div></div>');
 
   function render(focusSel) {
     $$('[data-use]', box).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-use') === use); });

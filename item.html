@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
       '<div class="still gi' + RD.box(p) + '">' + RD.pic(p, { w: 1000, eager: true }) + '</div>' +
       '<div class="buy"><h1>' + esc(p.name) + '</h1>' +
         '<div class="pr"><b>' + RD.fmt(p.price) + '</b><span>or 4 × $' + q.toLocaleString('en-AU', { minimumFractionDigits: q % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' with Afterpay</span></div>' +
-        '<div class="ks">' + p.sp.split(', ').map(function (s) { return '<div>' + esc(s.charAt(0).toUpperCase() + s.slice(1)) + '</div>'; }).join('') + '</div>' +
+        '<div style="margin-top:4px">' + RD.ratingLine() + '</div><div class="ks">' + p.sp.split(', ').map(function (s) { return '<div>' + esc(s.charAt(0).toUpperCase() + s.slice(1)) + '</div>'; }).join('') + '</div>' +
         '<p class="ship"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>' + esc(sh.range) + '</p>' +
         '<button class="btn" type="button" id="add"><span>Add to cart</span><span>' + RD.fmt(p.price) + '</span></button>' +
         '<ul class="trust"><li><svg aria-hidden="true"><use href="#i-pin"/></svg>Pick up free in Yarraville</li><li><svg aria-hidden="true"><use href="#i-check"/></svg>Afterpay and PayPal at checkout, GST included</li></ul>' +
